@@ -1,0 +1,15 @@
+services:
+  db: # PostgreSQL
+    image: postgres:alpine
+    volumes:
+      - punkstats.com-db-data:/var/lib/postgresql/18/docker
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: infernalpunks
+      POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      - "5432:5432"
+
+volumes:
+  punkstats.com-db-data:

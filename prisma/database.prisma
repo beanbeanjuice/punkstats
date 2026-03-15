@@ -1,0 +1,19 @@
+generator client {
+  binaryTargets = ["native", "linux-musl", "linux-musl-openssl-3.0.x"]
+  provider      = "prisma-client"
+  output        = "../src/generated/prisma"
+  engineType    = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model StatType {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  description String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
